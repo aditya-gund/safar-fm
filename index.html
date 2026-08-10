@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Safar FM</title>
+
+  <link
+    rel="stylesheet"
+    href="./styles.css">
+
+</head>
+
+
+<body>
+
+  <!-- =====================================================
+       SAFAR FM — MAIN APPLICATION
+       ===================================================== -->
+
+  <div class="app">
+
+
+    <!-- ===================================================
+         GRAIN / ATMOSPHERE
+         =================================================== -->
+
+    <div class="grain"></div>
+
+
+    <!-- ===================================================
+         TOP BAR
+         =================================================== -->
+
+    <header class="topbar">
+
+      <div class="brand-mini">
+        <span>सफ़र</span>
+      </div>
+
+
+      <div class="status">
+
+        <span class="live-dot"></span>
+
+        <strong id="listenerCount">
+          1
+        </strong>
+
+        <span>
+          on the highway
+        </span>
+
+      </div>
+
+
+      <div class="top-actions">
+
+        <span
+          class="clock"
+          id="clock">
+          5:24 PM
+        </span>
+
+        <button
+          class="icon-btn"
+          id="themeBtn"
+          type="button"
+          title="Change atmosphere">
+          ◐
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- ===================================================
+         HERO
+         =================================================== -->
+
+    <main class="hero">
+
+
+      <!-- -----------------------------------------------
+           SCENE LABEL
+           ----------------------------------------------- -->
+
+      <!--
+      <div class="scene-label">
+
+        <span>
+          ROAD / 01
+        </span>
+
+        <span id="mood">
+          GOLDEN HOUR
+        </span>
+
+      </div>
+      -->
+
+
+      <!-- -----------------------------------------------
+           HEADLINE
+           ----------------------------------------------- -->
+
+      <div class="headline-wrap">
+
+        <div class="route-kicker">
+          MUSIC FOR THE MILES
+        </div>
+
+        <h1>
+          सफ़र<br>
+          <em>चलता रहे</em>
+        </h1>
+
+        <p>
+          जहाँ रास्ते हों, वहाँ गाने हों।
+        </p>
+
+      </div>
+
+
+      <!-- -----------------------------------------------
+           CINEMATIC ROAD
+           ----------------------------------------------- -->
+
+      <div
+        class="road-art"
+        aria-hidden="true">
+
+        <div class="sun"></div>
+
+        <div class="mountain mountain-1"></div>
+
+        <div class="mountain mountain-2"></div>
+
+        <div class="road">
+
+          <span class="lane l1"></span>
+
+          <span class="lane l2"></span>
+
+          <span class="lane l3"></span>
+
+        </div>
+
+
+        <div class="car car-back">
+
+          <i></i>
+          <i></i>
+
+        </div>
+
+
+        <div class="car car-front">
+
+          <i></i>
+          <i></i>
+
+        </div>
+
+      </div>
+
+
+      <!-- -----------------------------------------------
+           STATION PILL
+           ----------------------------------------------- -->
+
+      <!--
+      <button
+        class="station-pill"
+        id="stationPill">
+
+        <span class="speaker">
+          ◖))
+        </span>
+
+        <span>
+
+          <b>
+            SAFAR FM
+          </b>
+
+          <small>
+            Personal road radio
+          </small>
+
+        </span>
+
+        <span class="eq">
+
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+
+        </span>
+
+      </button>
+      -->
+
+
+      <!-- -----------------------------------------------
+           YOUR DRIVE
+           ----------------------------------------------- -->
+
+      <aside class="side-card">
+
+        <div class="side-title">
+
+          <span>
+            YOUR DRIVE
+          </span>
+
+          <b>
+            LIVE
+          </b>
+
+        </div>
+
+
+        <div class="route">
+
+          <span class="route-dot"></span>
+
+          <span id="driveText">
+            Rolling into the evening
+          </span>
+
+        </div>
+
+
+        <div class="mini-stat">
+
+          <span>
+            MOOD
+          </span>
+
+          <strong id="mood2">
+            Golden hour
+          </strong>
+
+        </div>
+
+
+        <div class="mini-stat">
+
+          <span>
+            QUEUE
+          </span>
+
+          <strong id="queueCount">
+            0 songs
+          </strong>
+
+        </div>
+
+      </aside>
+
+    </main>
+
+
+    <!-- ===================================================
+         SAFAR FM PLAYER
+         =================================================== -->
+
+    <section
+      class="player-shell"
+      aria-label="Safar FM music player">
+
+
+      <!-- -----------------------------------------------
+           NOW PLAYING
+           ----------------------------------------------- -->
+
+      <div class="now-playing">
+
+
+        <!-- ALBUM / VINYL -->
+
+        <div class="vinyl">
+
+          <div
+            class="vinyl-label"
+            id="vinylLabel">
+            ♪
+          </div>
+
+        </div>
+
+
+        <!-- SONG INFORMATION -->
+
+        <div class="track-copy">
+
+          <div class="overline">
+            NOW PLAYING
+          </div>
+
+          <div
+            class="title"
+            id="title">
+            Nothing playing
+          </div>
+
+          <div
+            class="artist"
+            id="artist">
+            Safar FM
+          </div>
+
+        </div>
+
+
+        <!-- FAVORITE -->
+
+        <button
+          class="like"
+          id="like"
+          type="button"
+          title="Favorite"
+          aria-label="Favorite">
+
+          ♡
+
+        </button>
+
+      </div>
+
+
+      <!-- -----------------------------------------------
+           PROGRESS
+           ----------------------------------------------- -->
+
+      <div class="timeline">
+
+        <span id="current">
+          0:00
+        </span>
+
+
+        <div class="progress-wrap">
+
+          <input
+            id="progress"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Seek">
+
+          <div
+            class="wave"
+            id="wave">
+          </div>
+
+        </div>
+
+
+        <span id="total">
+          0:00
+        </span>
+
+      </div>
+
+
+      <!-- -----------------------------------------------
+           CONTROLS
+           ----------------------------------------------- -->
+
+      <div class="player-bottom">
+
+
+        <!-- SHUFFLE / REPEAT -->
+
+        <div class="mode-group">
+
+          <button
+            class="control small"
+            id="shuffle"
+            type="button"
+            title="Shuffle"
+            aria-label="Shuffle">
+
+            ⤨
+
+          </button>
+
+
+          <button
+            class="control small"
+            id="repeat"
+            type="button"
+            title="Repeat"
+            aria-label="Repeat">
+
+            ↻
+
+          </button>
+
+        </div>
+
+
+        <!-- MAIN CONTROLS -->
+
+        <div class="main-controls">
+
+          <button
+            class="control"
+            id="prev"
+            type="button"
+            title="Previous track"
+            aria-label="Previous track">
+
+            |◀
+
+          </button>
+
+
+          <button
+            class="play"
+            id="play"
+            type="button"
+            title="Play"
+            aria-label="Play">
+
+            ▶
+
+          </button>
+
+
+          <button
+            class="control"
+            id="next"
+            type="button"
+            title="Next track"
+            aria-label="Next track">
+
+            ▶|
+
+          </button>
+
+        </div>
+
+
+        <!-- QUEUE -->
+
+        <button
+          class="queue-btn"
+          id="queue"
+          type="button"
+          title="Open queue">
+
+          ☷
+
+          <span>
+            Queue
+          </span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         YOUTUBE PLAYBACK ENGINE
+         =================================================== -->
+
+    <div
+      id="youtube-player"
+      aria-hidden="true">
+    </div>
+
+
+    <!-- ===================================================
+         QUEUE PANEL
+         =================================================== -->
+
+    <section
+      class="queue-panel"
+      aria-label="Your road queue">
+
+
+      <div class="queue-head">
+
+        <div>
+
+          <span>
+            UP NEXT
+          </span>
+
+          <b>
+            YOUR ROAD QUEUE
+          </b>
+
+        </div>
+
+
+        <button
+          id="closeQueue"
+          type="button"
+          aria-label="Close queue">
+
+          ×
+
+        </button>
+
+      </div>
+
+
+      <div
+        class="queue-list"
+        id="queueList">
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         FOOTER
+         =================================================== -->
+
+    <footer>
+
+      <span>
+        PRIVATE • AD-FREE • YOUR MUSIC
+      </span>
+
+      <span>
+        SAFAR.FM
+      </span>
+
+    </footer>
+
+
+  </div>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+       ===================================================== -->
+
+  <script src="./app.js"></script>
+
+</body>
+
+</html>

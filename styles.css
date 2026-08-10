@@ -1,0 +1,1811 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: "DM Sans", system-ui, sans-serif;
+    color: white;
+    background: #8fc5e5;
+}
+
+
+/* =========================================================
+   MAIN HIGHWAY SCENE
+   ========================================================= */
+
+.app {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255,255,255,.08),
+            rgba(255,255,255,0)
+        ),
+        url("images.jpg");
+
+    background-size: cover;
+    background-position: center center;
+
+    isolation: isolate;
+}
+
+
+/* =========================================================
+   IMAGE ATMOSPHERE
+   ========================================================= */
+
+.app::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255,255,255,.08) 0%,
+            rgba(255,255,255,0) 35%,
+            rgba(10,22,35,.10) 70%,
+            rgba(5,12,20,.45) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* subtle cinematic color */
+
+.app::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(0,0,0,.18) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   GRAIN
+   ========================================================= */
+
+.grain {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 20;
+
+    opacity: .05;
+
+    pointer-events: none;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================================
+   TOP NAVIGATION
+   ========================================================= */
+
+.topbar {
+    position: absolute;
+
+    z-index: 30;
+
+    top: 24px;
+    left: 30px;
+    right: 30px;
+
+    display: grid;
+
+    grid-template-columns: 1fr auto 1fr;
+
+    align-items: center;
+}
+
+
+/* SAFAR FM */
+
+.brand-mini {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: .15em;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,.25);
+}
+
+.brand-mini i {
+    font-style: normal;
+    opacity: .55;
+}
+
+.brand-mark {
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,.45);
+
+    background:
+        rgba(255,255,255,.15);
+
+    backdrop-filter: blur(10px);
+}
+
+
+/* LIVE STATUS */
+
+.status {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 14px;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,.35);
+}
+
+.live-dot {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #38e77d;
+
+    box-shadow:
+        0 0 18px rgba(56,231,125,.9);
+}
+
+
+/* RIGHT */
+
+.top-actions {
+    justify-self: end;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.clock {
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,.35);
+}
+
+.icon-btn {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,.45);
+
+    background:
+        rgba(255,255,255,.18);
+
+    backdrop-filter: blur(10px);
+
+    color: white;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 10;
+}
+
+
+/* small top labels */
+
+.scene-label {
+    position: absolute;
+
+    top: 92px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(
+        1100px,
+        calc(100% - 60px)
+    );
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: rgba(255,255,255,.78);
+
+    font-size: 10px;
+
+    letter-spacing: .25em;
+
+    font-weight: 700;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,.4);
+}
+
+
+/* =========================================================
+   BIG HINDI TITLE
+   ========================================================= */
+
+.headline-wrap {
+    position: absolute;
+
+    top: 15%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+
+    text-align: center;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+.route-kicker {
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: .35em;
+
+    color: rgba(255,255,255,.85);
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,.3);
+}
+
+
+.headline-wrap h1 {
+    margin: 14px 0 0;
+
+    font-family:
+        "Noto Sans Devanagari",
+        sans-serif;
+
+    font-size:
+        clamp(
+            70px,
+            10vw,
+            150px
+        );
+
+    line-height: .82;
+
+    font-weight: 800;
+
+    letter-spacing: -.06em;
+
+    color: white;
+
+    text-shadow:
+        0 5px 20px rgba(0,0,0,.15),
+        0 14px 45px rgba(0,0,0,.18);
+}
+
+.headline-wrap h1 em {
+    font-style: normal;
+
+    font-size: .72em;
+}
+
+
+.headline-wrap p {
+    margin-top: 25px;
+
+    font-family:
+        "Noto Sans Devanagari";
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    color: rgba(255,255,255,.9);
+
+    text-shadow:
+        0 3px 10px rgba(0,0,0,.35);
+}
+
+
+/* =========================================================
+   LEFT SAFAR BUTTON
+   ========================================================= */
+
+.station-pill {
+    position: absolute;
+
+    z-index: 20;
+
+    left: 30px;
+
+    top: 52%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 16px;
+
+    border-radius: 22px;
+
+    border:
+        1px solid rgba(255,255,255,.4);
+
+    background:
+        rgba(255,255,255,.16);
+
+    backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.15);
+
+    color: white;
+}
+
+.speaker {
+    font-size: 20px;
+}
+
+.station-pill span:nth-child(2) {
+    display: flex;
+
+    flex-direction: column;
+
+    text-align: left;
+}
+
+.station-pill b {
+    font-size: 13px;
+
+    letter-spacing: .08em;
+}
+
+.station-pill small {
+    margin-top: 2px;
+
+    font-size: 10px;
+
+    opacity: .75;
+}
+
+
+/* =========================================================
+   EQUALIZER
+   ========================================================= */
+
+.eq {
+    display: flex;
+
+    align-items: end;
+
+    gap: 3px;
+
+    height: 18px;
+}
+
+.eq i {
+    width: 2px;
+
+    border-radius: 4px;
+
+    background: white;
+
+    animation:
+        equalizer .8s infinite alternate ease-in-out;
+}
+
+.eq i:nth-child(1) {
+    height: 8px;
+}
+
+.eq i:nth-child(2) {
+    height: 15px;
+
+    animation-delay: .15s;
+}
+
+.eq i:nth-child(3) {
+    height: 11px;
+
+    animation-delay: .3s;
+}
+
+.eq i:nth-child(4) {
+    height: 17px;
+
+    animation-delay: .45s;
+}
+
+@keyframes equalizer {
+
+    from {
+        transform: scaleY(.45);
+        opacity: .45;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   DRIVE INFO CARD
+   ========================================================= */
+
+.side-card {
+    position: absolute;
+
+    z-index: 20;
+
+    right: 30px;
+
+    top: 52%;
+
+    transform: translateY(-50%);
+
+    width: 190px;
+
+    padding: 16px;
+
+    border-radius: 18px;
+
+    border:
+        1px solid rgba(255,255,255,.32);
+
+    background:
+        rgba(30,60,75,.20);
+
+    backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.15);
+}
+
+
+.side-title {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding-bottom: 12px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.2);
+
+    font-size: 9px;
+
+    letter-spacing: .18em;
+}
+
+.side-title b {
+    color: #4eff90;
+}
+
+
+.route {
+    display: flex;
+
+    gap: 8px;
+
+    align-items: center;
+
+    margin: 14px 0;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+}
+
+.route-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #ffbe64;
+
+    box-shadow:
+        0 0 10px rgba(255,190,100,.8);
+}
+
+
+.mini-stat {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 10px;
+
+    font-size: 10px;
+
+    color: rgba(255,255,255,.65);
+}
+
+.mini-stat strong {
+    color: white;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   PLAYER
+   ========================================================= */
+
+.player-shell {
+    position: absolute;
+
+    z-index: 40;
+
+    left: 50%;
+
+    bottom: 25px;
+
+    transform: translateX(-50%);
+
+    width:
+        min(
+            860px,
+            calc(100% - 50px)
+        );
+
+    padding: 14px 20px 12px;
+
+    border-radius: 34px;
+
+    border:
+        1px solid rgba(255,255,255,.38);
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(28,54,70,.72),
+            rgba(142,70,50,.72)
+        );
+
+    backdrop-filter:
+        blur(20px)
+        saturate(130%);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.25);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.player-shell:hover {
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.35);
+}
+
+
+/* =========================================================
+   CURRENT SONG
+   ========================================================= */
+
+.now-playing {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.vinyl {
+    width: 70px;
+    height: 70px;
+
+    flex: 0 0 70px;
+
+    border-radius: 50%;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #111 0 4px,
+            #252525 5px 6px
+        );
+
+    display: grid;
+
+    place-items: center;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.4);
+
+    animation:
+        spinVinyl 5s linear infinite;
+
+    animation-play-state: paused;
+}
+
+@keyframes spinVinyl {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+.vinyl-label {
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffb35e,
+            #c04b37
+        );
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   SONG TEXT
+   ========================================================= */
+
+.track-copy {
+    min-width: 0;
+
+    flex: 1;
+}
+
+.overline {
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .22em;
+
+    color: rgba(255,255,255,.55);
+}
+
+.title {
+    margin-top: 3px;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,.2);
+}
+
+.artist {
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    color: rgba(255,255,255,.7);
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.like {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(255,255,255,.3);
+
+    background:
+        rgba(255,255,255,.1);
+
+    color: white;
+
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+
+.timeline {
+    display: grid;
+
+    grid-template-columns:
+        35px
+        1fr
+        35px;
+
+    gap: 10px;
+
+    align-items: center;
+
+    margin-top: 5px;
+
+    color: rgba(255,255,255,.6);
+
+    font-size: 9px;
+}
+
+
+.progress-wrap {
+    position: relative;
+}
+
+
+.progress-wrap input {
+    width: 100%;
+
+    margin: 0;
+
+    accent-color: white;
+
+    cursor: pointer;
+}
+
+
+.wave {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: 6px;
+
+    height: 7px;
+
+    opacity: .13;
+
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            white 0 2px,
+            transparent 2px 5px
+        );
+}
+
+
+/* =========================================================
+   CONTROLS
+   ========================================================= */
+
+.player-bottom {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        auto
+        1fr;
+
+    align-items: center;
+
+    margin-top: 2px;
+}
+
+
+.mode-group {
+    display: flex;
+
+    gap: 4px;
+}
+
+
+.control,
+.queue-btn {
+    border: 0;
+
+    background: transparent;
+
+    color: white;
+
+    opacity: .7;
+}
+
+.control:hover,
+.queue-btn:hover {
+    opacity: 1;
+}
+
+
+.control {
+    width: 38px;
+    height: 38px;
+
+    font-size: 14px;
+}
+
+
+.main-controls {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.play {
+    width: 54px;
+    height: 54px;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #202020;
+
+    font-size: 19px;
+
+    box-shadow:
+        0 7px 25px rgba(0,0,0,.25);
+
+    transition:
+        transform .2s ease;
+}
+
+.play:hover {
+    transform: scale(1.08);
+}
+
+
+.queue-btn {
+    justify-self: end;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   QUEUE
+   ========================================================= */
+
+.queue-panel {
+    position: absolute;
+
+    z-index: 100;
+
+    left: 50%;
+
+    bottom: 190px;
+
+    transform: translateX(-50%);
+
+    width:
+        min(
+            500px,
+            calc(100% - 30px)
+        );
+
+    max-height: 45vh;
+
+    overflow-y: auto;
+
+    padding: 20px;
+
+    border-radius: 24px;
+
+    border:
+        1px solid rgba(255,255,255,.3);
+
+    background:
+        rgba(15,30,40,.88);
+
+    backdrop-filter:
+        blur(25px);
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.4);
+
+    display: none;
+}
+
+
+.queue-panel.open {
+    display: block;
+}
+
+
+.queue-head {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 12px;
+}
+
+
+.queue-head div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+
+.queue-head span {
+    font-size: 8px;
+
+    letter-spacing: .2em;
+
+    color: rgba(255,255,255,.5);
+}
+
+
+.queue-head b {
+    font-size: 14px;
+}
+
+
+.queue-head button {
+    border: 0;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 24px;
+}
+
+
+.queue-item {
+    display: flex;
+
+    gap: 12px;
+
+    padding: 12px 6px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.12);
+
+    cursor: pointer;
+}
+
+.queue-item:hover {
+    background:
+        rgba(255,255,255,.08);
+
+    border-radius: 10px;
+}
+
+
+.q-num {
+    width: 25px;
+
+    color:
+        rgba(255,255,255,.4);
+
+    font-size: 11px;
+}
+
+
+.q-info {
+    min-width: 0;
+}
+
+
+.q-info b {
+    display: block;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.q-info small {
+    display: block;
+
+    margin-top: 3px;
+
+    color:
+        rgba(255,255,255,.55);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    position: absolute;
+
+    z-index: 30;
+
+    left: 30px;
+    right: 30px;
+
+    bottom: 8px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color:
+        rgba(255,255,255,.6);
+
+    font-size: 8px;
+
+    letter-spacing: .2em;
+
+    text-shadow:
+        0 2px 6px rgba(0,0,0,.5);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .topbar {
+        left: 15px;
+        right: 15px;
+    }
+
+    .brand-mini {
+        font-size: 10px;
+    }
+
+    .status {
+        font-size: 10px;
+    }
+
+    .clock {
+        display: none;
+    }
+
+    .scene-label {
+        top: 75px;
+
+        width:
+            calc(100% - 30px);
+    }
+
+    .headline-wrap {
+        top: 13%;
+    }
+
+    .headline-wrap h1 {
+        font-size: 65px;
+    }
+
+    .headline-wrap p {
+        font-size: 15px;
+
+        margin-top: 18px;
+    }
+
+    .station-pill {
+        left: 15px;
+
+        top: auto;
+
+        bottom: 175px;
+
+        transform: none;
+
+        padding: 8px 12px;
+    }
+
+    .side-card {
+        display: none;
+    }
+
+    .player-shell {
+        width:
+            calc(100% - 18px);
+
+        bottom: 8px;
+
+        padding: 11px;
+
+        border-radius: 24px;
+    }
+
+    .vinyl {
+        width: 52px;
+        height: 52px;
+
+        flex-basis: 52px;
+    }
+
+    .vinyl-label {
+        width: 23px;
+        height: 23px;
+    }
+
+    .title {
+        font-size: 14px;
+    }
+
+    .artist {
+        font-size: 10px;
+    }
+
+    .like {
+        display: none;
+    }
+
+    .control.small {
+        display: none;
+    }
+
+    .queue-btn span {
+        display: none;
+    }
+
+    .play {
+        width: 48px;
+        height: 48px;
+    }
+
+    footer {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   SMALL HEIGHT
+   ========================================================= */
+
+@media (max-height: 700px) {
+
+    .headline-wrap {
+        top: 10%;
+    }
+
+    .headline-wrap h1 {
+        font-size: 60px;
+    }
+
+    .headline-wrap p {
+        margin-top: 12px;
+    }
+}
+/* =========================================================
+   SAFAR FM — HERO COMPOSITION V2
+   ========================================================= */
+
+.brand-mini {
+    font-size: 12px;
+}
+
+.headline-wrap {
+    top: 17%;
+}
+
+.headline-wrap h1 {
+    font-size: clamp(90px, 12vw, 180px);
+    line-height: .78;
+    letter-spacing: -.075em;
+
+    text-shadow:
+        0 4px 20px rgba(0,0,0,.12),
+        0 15px 55px rgba(0,0,0,.25);
+}
+
+.headline-wrap p {
+    margin-top: 30px;
+    font-size: 17px;
+    opacity: .82;
+}
+
+
+/* Make the side UI quieter */
+
+.station-pill {
+    left: 40px;
+    top: 50%;
+    opacity: .88;
+}
+
+.side-card {
+    right: 40px;
+    top: 50%;
+
+    width: 175px;
+
+    opacity: .72;
+
+    background:
+        rgba(15,25,35,.16);
+
+    border-color:
+        rgba(255,255,255,.22);
+
+    box-shadow:
+        0 15px 50px rgba(0,0,0,.12);
+}
+
+
+/* =========================================================
+   PREMIUM PLAYER
+   ========================================================= */
+
+.player-shell {
+    bottom: 24px;
+
+    width:
+        min(
+            760px,
+            calc(100% - 80px)
+        );
+
+    padding:
+        13px 17px 10px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(17,40,55,.72),
+            rgba(104,52,42,.68)
+        );
+
+    backdrop-filter:
+        blur(25px)
+        saturate(135%);
+
+    box-shadow:
+        0 20px 80px rgba(0,0,0,.28);
+}
+
+
+/* Smaller album area */
+
+.vinyl {
+    width: 58px;
+    height: 58px;
+
+    flex-basis: 58px;
+}
+
+
+/* More elegant song typography */
+
+.title {
+    font-size: 16px;
+    letter-spacing: -.01em;
+}
+
+.artist {
+    font-size: 11px;
+    opacity: .72;
+}
+
+
+/* Smaller play button */
+
+.play {
+    width: 50px;
+    height: 50px;
+
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   MAKE ROAD MORE VISIBLE
+   ========================================================= */
+
+.road-art {
+    transform:
+        scale(1.02);
+
+    transform-origin:
+        center center;
+}
+
+
+/* =========================================================
+   DESKTOP LARGE SCREENS
+   ========================================================= */
+
+@media (min-width: 1400px) {
+
+    .headline-wrap {
+        top: 16%;
+    }
+
+    .player-shell {
+        width: 760px;
+    }
+
+    .station-pill {
+        left: 42px;
+    }
+
+    .side-card {
+        right: 42px;
+    }
+}
+
+
+/* =========================================================
+   PHONE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .headline-wrap {
+        top: 13%;
+    }
+
+    .headline-wrap h1 {
+        font-size: 70px;
+    }
+
+    .headline-wrap p {
+        font-size: 14px;
+        margin-top: 20px;
+    }
+
+    .station-pill {
+        left: 14px;
+        bottom: 175px;
+        top: auto;
+    }
+
+    .player-shell {
+        width:
+            calc(100% - 18px);
+
+        bottom: 8px;
+
+        padding: 10px;
+
+        border-radius: 23px;
+    }
+}
+/* =========================================================
+   SAFAR FM — FINAL DELUXE COMPACT PLAYER
+   FORCE OVERRIDE
+   ========================================================= */
+
+.player-shell {
+    position: absolute !important;
+
+    left: 50% !important;
+    right: auto !important;
+
+    bottom: 20px !important;
+
+    transform: translateX(-50%) !important;
+
+    /* THIS IS THE IMPORTANT PART */
+    width: 780px !important;
+    max-width: calc(100vw - 40px) !important;
+
+    height: 185px !important;
+    min-height: 0 !important;
+
+    padding: 15px 20px !important;
+
+    border-radius: 28px !important;
+
+    box-sizing: border-box !important;
+
+    overflow: hidden !important;
+}
+
+
+/* ---------- TOP SONG AREA ---------- */
+
+.player-shell .now-playing {
+    height: 58px !important;
+
+    display: grid !important;
+
+    grid-template-columns:
+        54px
+        minmax(0, 1fr)
+        40px !important;
+
+    align-items: center !important;
+
+    gap: 14px !important;
+}
+
+
+.player-shell .vinyl {
+    width: 54px !important;
+    height: 54px !important;
+
+    flex: none !important;
+}
+
+
+.player-shell .vinyl-label {
+    width: 27px !important;
+    height: 27px !important;
+}
+
+
+.player-shell .title {
+    font-size: 16px !important;
+}
+
+
+.player-shell .artist {
+    font-size: 11px !important;
+}
+
+
+.player-shell .like {
+    width: 38px !important;
+    height: 38px !important;
+}
+
+
+/* ---------- PROGRESS ---------- */
+
+.player-shell .timeline {
+    margin-top: 8px !important;
+
+    height: 18px !important;
+
+    display: grid !important;
+
+    grid-template-columns:
+        32px
+        minmax(0, 1fr)
+        32px !important;
+
+    gap: 8px !important;
+}
+
+
+/* ---------- CONTROLS ---------- */
+
+.player-shell .player-bottom {
+    height: 48px !important;
+
+    margin-top: 5px !important;
+
+    display: grid !important;
+
+    grid-template-columns:
+        1fr
+        auto
+        1fr !important;
+
+    align-items: center !important;
+}
+
+
+.player-shell .control {
+    width: 32px !important;
+    height: 32px !important;
+
+    font-size: 13px !important;
+}
+
+
+.player-shell .main-controls {
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 8px !important;
+}
+
+
+.player-shell .play {
+    width: 46px !important;
+    height: 46px !important;
+
+    font-size: 16px !important;
+}
+
+
+.player-shell .queue-btn {
+    font-size: 11px !important;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+/* =========================================================
+   SAFAR FM — TRUE DELUXE SALOON SIZE
+   ========================================================= */
+
+.player-shell {
+    width: 540px !important;
+    max-width: calc(100vw - 40px) !important;
+
+    height: 145px !important;
+
+    bottom: 22px !important;
+
+    padding: 12px 16px !important;
+
+    border-radius: 25px !important;
+}
+
+
+/* SONG AREA */
+
+.player-shell .now-playing {
+    height: 45px !important;
+
+    grid-template-columns:
+        42px
+        minmax(0, 1fr)
+        34px !important;
+
+    gap: 11px !important;
+}
+
+
+/* VINYL */
+
+.player-shell .vinyl {
+    width: 42px !important;
+    height: 42px !important;
+}
+
+.player-shell .vinyl-label {
+    width: 21px !important;
+    height: 21px !important;
+
+    font-size: 9px !important;
+}
+
+
+/* TEXT */
+
+.player-shell .overline {
+    font-size: 7px !important;
+}
+
+.player-shell .title {
+    font-size: 14px !important;
+}
+
+.player-shell .artist {
+    font-size: 10px !important;
+}
+
+
+/* LIKE */
+
+.player-shell .like {
+    width: 32px !important;
+    height: 32px !important;
+
+    font-size: 17px !important;
+}
+
+
+/* PROGRESS */
+
+.player-shell .timeline {
+    margin-top: 5px !important;
+
+    height: 15px !important;
+
+    grid-template-columns:
+        27px
+        minmax(0, 1fr)
+        27px !important;
+
+    gap: 6px !important;
+
+    font-size: 7px !important;
+}
+
+
+/* CONTROLS */
+
+.player-shell .player-bottom {
+    height: 40px !important;
+
+    margin-top: 2px !important;
+}
+
+.player-shell .control {
+    width: 27px !important;
+    height: 27px !important;
+
+    font-size: 11px !important;
+}
+
+.player-shell .main-controls {
+    gap: 5px !important;
+}
+
+.player-shell .play {
+    width: 40px !important;
+    height: 40px !important;
+
+    font-size: 14px !important;
+}
+
+.player-shell .queue-btn {
+    font-size: 9px !important;
+}
+
+
+/* LARGE SCREEN */
+
+@media (min-width: 1400px) {
+
+    .player-shell {
+        width: 540px !important;
+        max-width: 540px !important;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .player-shell {
+        width: calc(100vw - 24px) !important;
+        max-width: none !important;
+
+        height: 145px !important;
+
+        bottom: 8px !important;
+
+        padding: 10px !important;
+    }
+}
+/* =========================================================
+   HIDE YOUTUBE PLAYER UI
+   YouTube is used only as the playback engine.
+   ========================================================= */
+
+/* =========================================================
+   COMPLETELY HIDE YOUTUBE IFRAME
+   It is only the playback engine — never show it visually.
+   ========================================================= */
+
+iframe#youtube-player {
+  position: fixed !important;
+
+  width: 1px !important;
+  height: 1px !important;
+
+  min-width: 1px !important;
+  min-height: 1px !important;
+
+  max-width: 1px !important;
+  max-height: 1px !important;
+
+  left: -10000px !important;
+  top: -10000px !important;
+
+  opacity: 0 !important;
+
+  visibility: hidden !important;
+
+  display: block !important;
+
+  border: 0 !important;
+
+  pointer-events: none !important;
+
+  z-index: -9999 !important;
+}
