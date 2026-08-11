@@ -35,7 +35,7 @@ body {
             rgba(255,255,255,.08),
             rgba(255,255,255,0)
         ),
-        url("images.jpg");
+        url("images1.jpg");
 
     background-size: cover;
     background-position: center center;
@@ -2207,6 +2207,932 @@ iframe#youtube-player {
         border-radius: 22px !important;
 
         z-index: 1000 !important;
+    }
+
+}
+/* =========================================================
+   SAFAR FM — OLD RADIO MECHANICAL BUTTONS
+   FINAL OVERRIDE
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   RADIO PLAYER
+   --------------------------------------------------------- */
+
+.vintage-radio-player {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(27, 48, 43, 0.94),
+            rgba(15, 29, 26, 0.96)
+        ) !important;
+
+    border:
+        1px solid rgba(215, 178, 88, 0.45) !important;
+
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255,255,255,0.06),
+        inset 0 -2px 0 rgba(0,0,0,0.28) !important;
+}
+
+
+/* ---------------------------------------------------------
+   RADIO HEADER
+   --------------------------------------------------------- */
+
+.radio-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    height: 20px;
+
+    margin-bottom: 5px;
+
+    padding-bottom: 5px;
+
+    border-bottom:
+        1px solid rgba(213, 178, 93, 0.22);
+
+    color: #d9b967;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+}
+
+
+.radio-brand {
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+
+.radio-frequency {
+    font-family: monospace;
+
+    font-size: 8px;
+
+    letter-spacing: 0.12em;
+
+    opacity: 0.65;
+}
+
+
+.radio-on-air {
+    display: flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 7px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.12em;
+
+    color: rgba(226, 198, 118, 0.72);
+}
+
+
+.radio-led {
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #cf6545;
+
+    box-shadow:
+        0 0 7px rgba(207, 101, 69, 0.85);
+
+    animation:
+        radioLed 1.6s infinite alternate;
+}
+
+
+@keyframes radioLed {
+
+    from {
+        opacity: 0.45;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   OLD RADIO CONTROL ROW
+   --------------------------------------------------------- */
+
+.vintage-controls {
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    gap: 7px !important;
+}
+
+
+/* ---------------------------------------------------------
+   PREVIOUS / NEXT — PHYSICAL RADIO BUTTON
+   --------------------------------------------------------- */
+
+.vintage-controls .radio-control {
+    position: relative;
+
+    width: 32px !important;
+    height: 27px !important;
+
+    min-width: 32px;
+
+    padding: 0 !important;
+
+    display: flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 5px !important;
+
+    border-top:
+        1px solid rgba(255, 228, 153, 0.55) !important;
+
+    border-left:
+        1px solid rgba(225, 190, 102, 0.38) !important;
+
+    border-right:
+        2px solid #071512 !important;
+
+    border-bottom:
+        3px solid #071512 !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            #40584f 0%,
+            #2c453e 45%,
+            #182d28 100%
+        ) !important;
+
+    color: #dfbd68 !important;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(255,255,255,0.08),
+        inset -2px -2px 3px rgba(0,0,0,0.45),
+        0 2px 4px rgba(0,0,0,0.45) !important;
+
+    opacity: 1 !important;
+
+    transition:
+        transform 0.1s ease,
+        box-shadow 0.1s ease;
+}
+
+
+/* Small brass highlight */
+
+.vintage-controls .radio-control::after {
+    content: "";
+
+    position: absolute;
+
+    left: 5px;
+    right: 5px;
+
+    bottom: 3px;
+
+    height: 1px;
+
+    background:
+        rgba(220, 183, 91, 0.42);
+
+    pointer-events: none;
+}
+
+
+/* ---------------------------------------------------------
+   CONTROL ICON
+   --------------------------------------------------------- */
+
+.radio-control-icon {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* Triangle */
+
+.radio-triangle {
+    width: 0;
+    height: 0;
+
+    border-top: 5px solid transparent;
+
+    border-bottom: 5px solid transparent;
+
+    border-left:
+        7px solid #dfbd68;
+}
+
+
+/* Vertical bar */
+
+.radio-bar {
+    width: 2px;
+
+    height: 11px;
+
+    border-radius: 1px;
+
+    background:
+        linear-gradient(
+            to right,
+            #b38b3d,
+            #e5c875,
+            #9b7330
+        );
+}
+
+
+/* Previous */
+
+.previous-icon {
+    flex-direction: row-reverse;
+}
+
+
+.previous-icon .radio-triangle {
+    border-left: none;
+
+    border-right:
+        7px solid #dfbd68;
+}
+
+
+/* ---------------------------------------------------------
+   PLAY BUTTON — LARGE VINTAGE PUSH BUTTON
+   --------------------------------------------------------- */
+
+.vintage-controls .radio-play {
+    position: relative;
+
+    width: 42px !important;
+    height: 34px !important;
+
+    min-width: 42px;
+
+    padding: 0 !important;
+
+    display: flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 6px !important;
+
+    border-top:
+        1px solid #fff0bd !important;
+
+    border-left:
+        1px solid #efd68e !important;
+
+    border-right:
+        2px solid #70471e !important;
+
+    border-bottom:
+        3px solid #70471e !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f0d995 0%,
+            #e3c16d 45%,
+            #b98c40 100%
+        ) !important;
+
+    color: #5c241a !important;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(255,255,255,0.55),
+        inset -2px -2px 4px rgba(92,52,16,0.30),
+        0 3px 6px rgba(0,0,0,0.45) !important;
+
+    opacity: 1 !important;
+
+    transition:
+        transform 0.1s ease,
+        box-shadow 0.1s ease;
+}
+
+
+/* Brass bottom line */
+
+.vintage-controls .radio-play::after {
+    content: "";
+
+    position: absolute;
+
+    left: 6px;
+    right: 6px;
+
+    bottom: 3px;
+
+    height: 1px;
+
+    background:
+        rgba(111, 70, 25, 0.55);
+
+    pointer-events: none;
+}
+
+
+/* Play triangle */
+
+.radio-play-icon {
+    width: 0;
+    height: 0;
+
+    border-top:
+        7px solid transparent;
+
+    border-bottom:
+        7px solid transparent;
+
+    border-left:
+        11px solid #65251a;
+
+    margin-left: 2px;
+
+    z-index: 3;
+}
+
+
+/* ---------------------------------------------------------
+   PHYSICAL PRESS EFFECT
+   --------------------------------------------------------- */
+
+.vintage-controls .radio-control:active,
+.vintage-controls .radio-play:active {
+
+    transform:
+        translateY(2px);
+
+    border-top-color:
+        rgba(130, 100, 46, 0.65);
+
+    border-right-width: 1px;
+
+    border-bottom-width: 1px;
+
+    box-shadow:
+        inset 2px 2px 4px rgba(0,0,0,0.55),
+        inset -1px -1px 2px rgba(255,255,255,0.04) !important;
+}
+
+
+/* ---------------------------------------------------------
+   HOVER
+   --------------------------------------------------------- */
+
+@media (hover: hover) {
+
+    .vintage-controls .radio-control:hover {
+
+        background:
+            linear-gradient(
+                145deg,
+                #4a6259 0%,
+                #304940 50%,
+                #1b302b 100%
+            ) !important;
+
+        transform:
+            translateY(-1px);
+    }
+
+
+    .vintage-controls .radio-play:hover {
+
+        background:
+            linear-gradient(
+                145deg,
+                #f5dfa0 0%,
+                #e8c873 50%,
+                #c39a4c 100%
+            ) !important;
+
+        transform:
+            translateY(-1px);
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   SHUFFLE / REPEAT — SMALL RADIO SWITCHES
+   --------------------------------------------------------- */
+
+.radio-small-button {
+    width: 27px !important;
+    height: 24px !important;
+
+    padding: 0 !important;
+
+    border-radius: 4px !important;
+
+    border-top:
+        1px solid rgba(225, 194, 113, 0.35) !important;
+
+    border-left:
+        1px solid rgba(225, 194, 113, 0.22) !important;
+
+    border-right:
+        2px solid #091713 !important;
+
+    border-bottom:
+        2px solid #091713 !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            #2e4840,
+            #172d28
+        ) !important;
+
+    color:
+        rgba(221, 188, 100, 0.75) !important;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(255,255,255,0.05),
+        inset -1px -1px 2px rgba(0,0,0,0.45),
+        0 2px 3px rgba(0,0,0,0.3) !important;
+
+    opacity: 1 !important;
+}
+
+
+.radio-small-button:active {
+    transform:
+        translateY(1px);
+
+    box-shadow:
+        inset 2px 2px 3px rgba(0,0,0,0.5) !important;
+}
+
+
+/* ---------------------------------------------------------
+   QUEUE BUTTON
+   --------------------------------------------------------- */
+
+.radio-queue-button {
+    display: flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    height: 27px !important;
+
+    padding:
+        0 8px !important;
+
+    border-radius: 5px !important;
+
+    border-top:
+        1px solid rgba(225, 194, 113, 0.35) !important;
+
+    border-left:
+        1px solid rgba(225, 194, 113, 0.22) !important;
+
+    border-right:
+        2px solid #091713 !important;
+
+    border-bottom:
+        2px solid #091713 !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            #2d473f,
+            #172c28
+        ) !important;
+
+    color:
+        #d8b866 !important;
+
+    opacity: 1 !important;
+}
+
+
+/* ---------------------------------------------------------
+   SONG INFORMATION
+   --------------------------------------------------------- */
+
+.vintage-radio-player .title {
+    color:
+        #ead08a !important;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif !important;
+}
+
+
+.vintage-radio-player .artist {
+    color:
+        rgba(226, 199, 126, 0.68) !important;
+}
+
+
+/* ---------------------------------------------------------
+   TIMELINE — BRASS RADIO SCALE
+   --------------------------------------------------------- */
+
+.vintage-radio-player .timeline {
+    color:
+        rgba(226, 198, 123, 0.68) !important;
+}
+
+
+/* Range track */
+
+.vintage-radio-player
+.progress-wrap input[type="range"] {
+
+    height: 12px;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    background: transparent;
+
+}
+
+
+/* Chrome / Edge / Safari */
+
+.vintage-radio-player
+.progress-wrap input[type="range"]::-webkit-slider-runnable-track {
+
+    height: 3px;
+
+    border-radius: 4px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(220, 187, 101, 0.65) 0 1px,
+            rgba(220, 187, 101, 0.12) 1px 8px
+        );
+}
+
+
+/* Chrome / Edge / Safari thumb */
+
+.vintage-radio-player
+.progress-wrap input[type="range"]::-webkit-slider-thumb {
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    width: 9px;
+    height: 9px;
+
+    margin-top: -3px;
+
+    border-radius: 50%;
+
+    border:
+        2px solid #6b2a1e;
+
+    background:
+        #e4c36f;
+
+    box-shadow:
+        0 1px 4px rgba(0,0,0,0.5);
+
+    cursor: pointer;
+}
+
+
+/* Firefox */
+
+.vintage-radio-player
+.progress-wrap input[type="range"]::-moz-range-track {
+
+    height: 3px;
+
+    border-radius: 4px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(220, 187, 101, 0.65) 0 1px,
+            rgba(220, 187, 101, 0.12) 1px 8px
+        );
+}
+
+
+.vintage-radio-player
+.progress-wrap input[type="range"]::-moz-range-thumb {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    border:
+        2px solid #6b2a1e;
+
+    background:
+        #e4c36f;
+
+    cursor: pointer;
+}
+
+
+/* Remove old white wave */
+
+.vintage-radio-player .wave {
+    opacity: 0.08;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #e4c36f 0 1px,
+            transparent 1px 6px
+        );
+}
+
+
+/* ---------------------------------------------------------
+   FAVORITE
+   --------------------------------------------------------- */
+
+.radio-like {
+    border:
+        1px solid rgba(214, 181, 96, 0.35) !important;
+
+    background:
+        rgba(20, 38, 33, 0.55) !important;
+
+    color:
+        #dfbd68 !important;
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 800px) {
+
+    .vintage-radio-player {
+        padding:
+            9px 10px !important;
+    }
+
+
+    .radio-header {
+        height: 17px;
+
+        margin-bottom: 4px;
+
+        padding-bottom: 3px;
+    }
+
+
+    .radio-brand {
+        font-size: 10px;
+    }
+
+
+    .radio-frequency {
+        font-size: 7px;
+    }
+
+
+    .radio-on-air {
+        font-size: 6px;
+    }
+
+
+    .radio-led {
+        width: 4px;
+        height: 4px;
+    }
+
+
+    .vintage-controls {
+        gap: 5px !important;
+    }
+
+
+    .vintage-controls .radio-control {
+        width: 30px !important;
+        height: 25px !important;
+
+        min-width: 30px;
+    }
+
+
+    .vintage-controls .radio-play {
+        width: 39px !important;
+        height: 31px !important;
+
+        min-width: 39px;
+    }
+
+
+    .radio-play-icon {
+        border-top-width: 6px;
+        border-bottom-width: 6px;
+        border-left-width: 10px;
+    }
+
+
+    .radio-triangle {
+        border-top-width: 4px;
+        border-bottom-width: 4px;
+        border-left-width: 6px;
+    }
+
+
+    .previous-icon .radio-triangle {
+        border-right-width: 6px;
+    }
+
+
+    .radio-bar {
+        height: 10px;
+    }
+
+
+    .radio-small-button {
+        width: 25px !important;
+        height: 22px !important;
+    }
+
+
+    .radio-queue-button {
+        height: 25px !important;
+
+        padding:
+            0 6px !important;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   VERY SMALL PHONES
+   --------------------------------------------------------- */
+
+@media (max-width: 380px) {
+
+    .radio-frequency {
+        display: none;
+    }
+
+
+    .vintage-controls .radio-control {
+        width: 28px !important;
+        height: 23px !important;
+
+        min-width: 28px;
+    }
+
+
+    .vintage-controls .radio-play {
+        width: 36px !important;
+        height: 29px !important;
+
+        min-width: 36px;
+    }
+
+
+    .vintage-controls {
+        gap: 4px !important;
+    }
+
+
+    .radio-small-button {
+        width: 23px !important;
+        height: 21px !important;
+    }
+
+}
+/* =========================================================
+   SAFAR FM — MOBILE BOTTOM PLAYER POSITION
+   Player sits ABOVE mobile bottom navigation/buttons
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .player-shell {
+        position: fixed !important;
+
+        left: 50% !important;
+
+        /*
+         * Keep player at the bottom instead of center.
+         */
+        top: auto !important;
+
+        right: auto !important;
+
+        /*
+         * 72px = space reserved for mobile buttons/navigation
+         * 12px = visual gap above them
+         */
+        bottom:
+            calc(
+                72px +
+                env(safe-area-inset-bottom) +
+                12px
+            ) !important;
+
+        transform:
+            translateX(-50%) !important;
+
+        width:
+            calc(100vw - 20px) !important;
+
+        max-width: 540px !important;
+
+        height: auto !important;
+
+        min-height: 0 !important;
+
+        padding:
+            10px 12px !important;
+
+        border-radius: 22px !important;
+
+        overflow: hidden !important;
+
+        box-sizing: border-box !important;
+
+        z-index: 1000 !important;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .player-shell {
+
+        bottom:
+            calc(
+                68px +
+                env(safe-area-inset-bottom) +
+                10px
+            ) !important;
+
+        width:
+            calc(100vw - 14px) !important;
+
+        padding:
+            8px 10px !important;
+
+        border-radius: 19px !important;
     }
 
 }
